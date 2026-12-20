@@ -4,17 +4,33 @@
 }
 
 .voltar {
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
-  color: var(--texto-suave);
-  font-size: 0.9375rem;
+  gap: var(--espaco-2);
+  color: var(--roxo);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.voltar:hover {
+  text-decoration: underline;
 }
 
 .linha {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--espaco-4);
+}
+
+.identificacao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  min-width: 0;
 }
 
 .titulo {

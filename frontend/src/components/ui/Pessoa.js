@@ -1,15 +1,13 @@
 import Link from 'next/link';
-import { iniciais } from '@/lib/formatadores';
+import Avatar from './Avatar';
 import estilos from './Pessoa.module.css';
 
 export default function Pessoa({ membro, detalhe }) {
   return (
     <span className={estilos.pessoa}>
-      <span className={estilos.avatar} aria-hidden="true">
-        {iniciais(membro.nome)}
-      </span>
+      <Avatar nome={membro.nome} />
       <span className={estilos.texto}>
-        <Link href={`/membros/${membro.id}`} className={estilos.nome}>
+        <Link href={`/membros/${membro.id}`} className="link-titulo">
           {membro.nome}
         </Link>
         {detalhe && <span className={estilos.detalhe}>{detalhe}</span>}

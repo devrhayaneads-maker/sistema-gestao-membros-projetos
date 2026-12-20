@@ -1,11 +1,21 @@
 .etiqueta {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.125rem 0.75rem;
   border-radius: var(--raio-total);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.6;
   white-space: nowrap;
+}
+
+.etiqueta::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  background: currentColor;
+  border-radius: 50%;
 }
 
 .positivo {

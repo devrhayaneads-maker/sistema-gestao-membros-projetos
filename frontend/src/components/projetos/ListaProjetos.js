@@ -12,7 +12,11 @@ const COLUNA_RESPONSAVEL = {
 const COLUNAS = [
   {
     titulo: 'Projeto',
-    celula: (projeto) => <Link href={`/projetos/${projeto.id}`}>{projeto.nome}</Link>,
+    celula: (projeto) => (
+      <Link href={`/projetos/${projeto.id}`} className="link-titulo">
+        {projeto.nome}
+      </Link>
+    ),
   },
   COLUNA_RESPONSAVEL,
   { titulo: 'Status', celula: (projeto) => <Etiqueta status={projeto.status} /> },

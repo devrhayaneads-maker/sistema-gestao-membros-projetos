@@ -26,6 +26,9 @@
   --vermelho-borda: #e3b4b0;
   --cinza-fundo: #ece7f2;
 
+  /* Sombra suave dos painéis, no tom do roxo escuro */
+  --sombra: 0 1px 2px rgb(60 9 108 / 0.06), 0 8px 24px rgb(60 9 108 / 0.07);
+
   /* Tipografia oficial: Poppins (carregada em layout.js) */
   --fonte: var(--fonte-poppins), system-ui, sans-serif;
 
@@ -57,7 +60,10 @@ body {
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--texto);
-  background: var(--fundo);
+  /* Brilho lilás discreto no canto superior direito da página. */
+  background:
+    radial-gradient(70rem 36rem at 100% -10%, rgb(199 125 255 / 0.2), transparent 60%) no-repeat,
+    var(--fundo);
 }
 
 h1,
@@ -120,6 +126,17 @@ textarea {
 ::selection {
   background: var(--roxo-claro);
   color: var(--roxo-escuro);
+}
+
+/* Link que dá nome a um registro (membro ou projeto) em listas e tabelas. */
+.link-titulo {
+  color: var(--roxo-escuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-titulo:hover {
+  text-decoration: underline;
 }
 
 /* Empilha os blocos de uma página com o mesmo espaço entre eles. */

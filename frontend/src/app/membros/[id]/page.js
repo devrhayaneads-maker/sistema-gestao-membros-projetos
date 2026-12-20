@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation';
 import { useCallback } from 'react';
 import ListaProjetos from '@/components/projetos/ListaProjetos';
+import Avatar from '@/components/ui/Avatar';
 import Botao from '@/components/ui/Botao';
 import BotaoExcluir from '@/components/ui/BotaoExcluir';
 import CabecalhoPagina from '@/components/ui/CabecalhoPagina';
@@ -11,6 +12,7 @@ import Detalhes from '@/components/ui/Detalhes';
 import EstadoVazio from '@/components/ui/EstadoVazio';
 import Etiqueta from '@/components/ui/Etiqueta';
 import { useConsulta } from '@/hooks/useConsulta';
+import { plural } from '@/lib/formatadores';
 import { buscarMembro, excluirMembro, listarProjetosDoMembro } from '@/services/membros';
 
 const VOLTAR = { href: '/membros', rotulo: 'Voltar para membros' };
@@ -27,7 +29,12 @@ export default function PaginaDetalhesMembro() {
 
   return (
     <>
-      <CabecalhoPagina titulo={membro?.nome ?? 'Membro'} voltar={VOLTAR}>
+      <CabecalhoPagina
+        titulo={membro?.nome ?? 'Membro'}
+        descricao={membro?.cargo}
+        simbolo={membro && <Avatar nome={membro.nome} grande />}
+        voltar={VOLTAR}
+      >
         {membro && (
           <>
             <Botao href={`/membros/${id}/editar`}>Editar</Botao>
@@ -51,8 +58,11 @@ export default function PaginaDetalhesMembro() {
                   termo: 'E-mail',
                   valor: <a href={`mailto:${dadosDoMembro.email}`}>{dadosDoMembro.email}</a>,
                 },
-                { termo: 'Cargo ou função', valor: dadosDoMembro.cargo },
                 { termo: 'Status', valor: <Etiqueta status={dadosDoMembro.status} /> },
+                {
+                  termo: 'Responsável por',
+                  valor: plural(projetos.length, 'projeto', 'projetos'),
+                },
               ]}
             />
 
@@ -62,6 +72,7 @@ export default function PaginaDetalhesMembro() {
               <ListaProjetos projetos={projetos} semResponsavel />
             ) : (
               <EstadoVazio
+                icone="projetos"
                 titulo="Nenhum projeto"
                 descricao="Este membro ainda não é responsável por projetos. O responsável é definido no cadastro ou na edição de um projeto."
               >

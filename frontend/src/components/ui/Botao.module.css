@@ -2,7 +2,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.625rem;
+  gap: var(--espaco-2);
+  min-height: 2.75rem;
   padding: var(--espaco-2) var(--espaco-5);
   border: 1px solid transparent;
   border-radius: var(--raio-total);
@@ -14,7 +15,12 @@
   transition:
     background-color 0.15s,
     border-color 0.15s,
-    color 0.15s;
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+.botao:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .botao:disabled {
@@ -29,10 +35,12 @@
 
 .primario {
   background: var(--roxo);
+  box-shadow: 0 6px 16px rgb(106 13 173 / 0.28);
 }
 
 .primario:hover:not(:disabled) {
   background: var(--roxo-escuro);
+  box-shadow: 0 8px 20px rgb(60 9 108 / 0.32);
 }
 
 .secundario {
@@ -57,4 +65,34 @@
 
 .perigo:hover:not(:disabled) {
   background: var(--vermelho-fundo);
+}
+
+/* Variantes para uso sobre fundo roxo. */
+.claro {
+  background: #fff;
+  color: var(--roxo);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
+}
+
+.claro:hover {
+  background: var(--lilas);
+}
+
+.vazado,
+.vazado:hover {
+  color: #fff;
+}
+
+.vazado {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.vazado:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.claro:focus-visible,
+.vazado:focus-visible {
+  outline-color: #fff;
 }

@@ -78,7 +78,7 @@ A interface segue o Manual de Identidade Visual da Proton.
 | Roxo Primário `#6A0DAD`  | Botões principais, etiqueta "Em andamento", foco e links           |
 | Roxo Escuro `#3C096C`    | Menu de navegação (em degradê com o roxo primário) e títulos       |
 | Roxo Claro `#C77DFF`     | Destaques sobre o fundo roxo, como o item ativo do menu            |
-| Rosa Accent `#B464D3`    | Detalhes decorativos das trilhas de circuito                       |
+| Rosa Accent `#B464D3`    | Ponta do degradê do painel inicial e nós das trilhas de circuito   |
 | Tipografia Poppins       | Bold nos títulos, SemiBold nos subtítulos e Regular nos textos     |
 | Logotipo                 | Símbolo do átomo com o nome, sempre sobre uma superfície clara     |
 

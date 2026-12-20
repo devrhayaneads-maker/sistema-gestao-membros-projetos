@@ -6,27 +6,9 @@
   text-align: left;
 }
 
-.avatar {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2.375rem;
-  height: 2.375rem;
-  border-radius: 50%;
-  background: var(--lilas);
-  color: var(--roxo-escuro);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
 .texto {
   display: grid;
   min-width: 0;
-}
-
-.nome {
-  font-weight: 600;
 }
 
 .detalhe {

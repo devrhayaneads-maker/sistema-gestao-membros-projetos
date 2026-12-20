@@ -3,6 +3,7 @@
   padding: var(--espaco-5);
   border: 0;
   border-radius: var(--raio-grande);
+  box-shadow: 0 24px 60px rgb(60 9 108 / 0.35);
   color: var(--texto);
 }
 

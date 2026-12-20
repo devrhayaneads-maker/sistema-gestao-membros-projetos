@@ -1,8 +1,8 @@
 'use client';
 
+import Destaque from '@/components/inicio/Destaque';
 import QuadroResponsaveis from '@/components/inicio/QuadroResponsaveis';
 import Botao from '@/components/ui/Botao';
-import CabecalhoPagina from '@/components/ui/CabecalhoPagina';
 import Consulta from '@/components/ui/Consulta';
 import EstadoVazio from '@/components/ui/EstadoVazio';
 import { useConsulta } from '@/hooks/useConsulta';
@@ -34,21 +34,24 @@ export default function PaginaInicial() {
 
   return (
     <>
-      <CabecalhoPagina
+      <Destaque
         titulo={haMembros ? resumir(membros, projetos) : 'Visão geral'}
         descricao="Acompanhe a equipe da Proton e os projetos sob responsabilidade de cada membro."
       >
-        <Botao href="/projetos/novo" variante="primario">
+        <Botao href="/projetos/novo" variante="claro" icone="mais">
           Novo projeto
         </Botao>
-        <Botao href="/membros/novo">Novo membro</Botao>
-      </CabecalhoPagina>
+        <Botao href="/membros/novo" variante="vazado" icone="mais">
+          Novo membro
+        </Botao>
+      </Destaque>
 
       <Consulta consulta={consulta}>
         {() => {
           if (!haMembros) {
             return (
               <EstadoVazio
+                icone="membros"
                 titulo="Nenhum membro cadastrado"
                 descricao="Comece cadastrando a equipe. Depois, crie os projetos e defina o responsável por cada um."
               />
@@ -58,6 +61,7 @@ export default function PaginaInicial() {
           if (projetos.length === 0) {
             return (
               <EstadoVazio
+                icone="projetos"
                 titulo="Nenhum projeto cadastrado"
                 descricao="Cadastre o primeiro projeto e escolha o membro responsável por ele."
               />

@@ -1,0 +1,68 @@
+.destaque {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--espaco-5);
+  padding: var(--espaco-5);
+  background: linear-gradient(115deg, var(--roxo-escuro) 0%, var(--roxo) 50%, var(--rosa) 125%);
+  border-radius: var(--raio-grande);
+  box-shadow: 0 16px 40px rgb(60 9 108 / 0.28);
+  color: #fff;
+}
+
+.texto {
+  display: grid;
+  gap: var(--espaco-2);
+  animation: entrar 0.45s ease-out both;
+}
+
+.titulo {
+  color: #fff;
+}
+
+.descricao {
+  max-width: 34rem;
+  color: #eadcf9;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  animation: entrar 0.45s 0.08s ease-out both;
+}
+
+/* As trilhas ficam atrás do texto, no canto inferior direito. */
+.circuito {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -0.75rem;
+  z-index: -1;
+  width: min(24rem, 75%);
+  stroke: #fff;
+  stroke-width: 1.5;
+  opacity: 0.2;
+}
+
+.circuito circle {
+  fill: #fff;
+  stroke: none;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .destaque {
+    padding: var(--espaco-6) var(--espaco-7);
+  }
+
+  .circuito {
+    opacity: 0.28;
+  }
+}
