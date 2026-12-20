@@ -3,6 +3,7 @@
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
 }
 
 .tabela {
@@ -12,20 +13,28 @@
 }
 
 .tabela th {
-  padding: var(--espaco-3) var(--espaco-4);
+  padding: var(--espaco-3) var(--espaco-5);
   background: var(--superficie-suave);
   border-bottom: 1px solid var(--linha);
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
 }
 
 .tabela td {
-  padding: var(--espaco-3) var(--espaco-4);
+  padding: var(--espaco-3) var(--espaco-5);
   border-bottom: 1px solid var(--linha);
   vertical-align: middle;
+}
+
+.tabela tbody tr {
+  transition: background-color 0.12s;
+}
+
+.tabela tbody tr:hover {
+  background: var(--superficie-suave);
 }
 
 .tabela tbody tr:last-child td {
@@ -63,14 +72,13 @@
     content: attr(data-rotulo);
     flex-shrink: 0;
     color: var(--texto-suave);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 
   /* A primeira coluna identifica o registro e ocupa a linha inteira, sem título. */
   .tabela td:first-child {
     display: block;
     padding-bottom: var(--espaco-2);
-    font-weight: 600;
     text-align: left;
   }
 

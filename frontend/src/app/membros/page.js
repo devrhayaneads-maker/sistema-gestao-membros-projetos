@@ -31,10 +31,11 @@ export default function PaginaMembros() {
 
     return (
       <EstadoVazio
+        icone="membros"
         titulo="Nenhum membro cadastrado"
         descricao="Cadastre os membros da equipe para poder defini-los como responsáveis por projetos."
       >
-        <Botao href="/membros/novo" variante="primario">
+        <Botao href="/membros/novo" variante="primario" icone="mais">
           Novo membro
         </Botao>
       </EstadoVazio>
@@ -47,7 +48,7 @@ export default function PaginaMembros() {
         titulo="Membros"
         descricao="Pessoas da equipe e a quantidade de projetos pelos quais cada uma é responsável."
       >
-        <Botao href="/membros/novo" variante="primario">
+        <Botao href="/membros/novo" variante="primario" icone="mais">
           Novo membro
         </Botao>
       </CabecalhoPagina>

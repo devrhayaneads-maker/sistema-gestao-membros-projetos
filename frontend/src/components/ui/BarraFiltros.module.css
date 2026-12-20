@@ -1,10 +1,16 @@
 .barra {
   display: grid;
   gap: var(--espaco-4);
+  padding: var(--espaco-4);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
 }
 
 @media (min-width: 36rem) {
   .barra {
-    grid-template-columns: minmax(0, 26rem) 12rem;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    padding: var(--espaco-4) var(--espaco-5);
   }
 }

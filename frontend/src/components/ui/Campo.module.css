@@ -5,7 +5,7 @@
 }
 
 .rotulo {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -16,12 +16,15 @@
 
 .controle {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.875rem;
   padding: var(--espaco-2) var(--espaco-3);
   background: var(--superficie);
   border: 1px solid var(--borda);
-  font-size: 1rem;
   border-radius: var(--raio);
+  font-size: 1rem;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 textarea.controle {
@@ -33,13 +36,24 @@ textarea.controle {
   border-color: var(--roxo);
 }
 
+/* No lugar do contorno padrão, o campo em foco ganha um halo roxo. */
+.controle:focus-visible {
+  outline: none;
+  border-color: var(--roxo);
+  box-shadow: 0 0 0 4px rgb(106 13 173 / 0.16);
+}
+
 .controle[aria-invalid='true'] {
   border-color: var(--vermelho);
 }
 
+.controle[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 4px rgb(179 38 30 / 0.16);
+}
+
 .erro,
 .dica {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .erro {

@@ -37,10 +37,11 @@ export default function PaginaNovoProjeto() {
             <FormularioProjeto membros={membros} aoSalvar={salvar} hrefCancelar="/projetos" />
           ) : (
             <EstadoVazio
+              icone="membros"
               titulo="Cadastre um membro primeiro"
               descricao="Todo projeto precisa de um membro responsável, e ainda não há membros cadastrados."
             >
-              <Botao href="/membros/novo" variante="primario">
+              <Botao href="/membros/novo" variante="primario" icone="mais">
                 Novo membro
               </Botao>
             </EstadoVazio>

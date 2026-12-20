@@ -6,6 +6,7 @@
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
 }
 
 .campos {

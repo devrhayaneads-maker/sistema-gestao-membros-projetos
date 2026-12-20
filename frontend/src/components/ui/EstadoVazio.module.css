@@ -1,11 +1,23 @@
 .vazio {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: var(--espaco-2);
-  padding: var(--espaco-6) var(--espaco-5);
+  padding: var(--espaco-7) var(--espaco-5);
   background: var(--superficie);
   border: 1px dashed var(--borda);
   border-radius: var(--raio-grande);
+  text-align: center;
+}
+
+.icone {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--espaco-2);
+  background: var(--lilas);
+  border-radius: 50%;
+  color: var(--roxo);
 }
 
 .titulo {
@@ -20,6 +32,7 @@
 .acoes {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--espaco-3);
   margin-top: var(--espaco-3);
 }

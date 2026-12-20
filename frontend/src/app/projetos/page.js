@@ -31,10 +31,11 @@ export default function PaginaProjetos() {
 
     return (
       <EstadoVazio
+        icone="projetos"
         titulo="Nenhum projeto cadastrado"
         descricao="Cadastre o primeiro projeto e escolha o membro responsável por ele."
       >
-        <Botao href="/projetos/novo" variante="primario">
+        <Botao href="/projetos/novo" variante="primario" icone="mais">
           Novo projeto
         </Botao>
       </EstadoVazio>
@@ -47,7 +48,7 @@ export default function PaginaProjetos() {
         titulo="Projetos"
         descricao="Projetos da Proton, com a situação, o período e o membro responsável por cada um."
       >
-        <Botao href="/projetos/novo" variante="primario">
+        <Botao href="/projetos/novo" variante="primario" icone="mais">
           Novo projeto
         </Botao>
       </CabecalhoPagina>
