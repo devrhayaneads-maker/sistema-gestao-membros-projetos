@@ -1,0 +1,13 @@
+.aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--vermelho-fundo);
+  border: 1px solid #e3b4b0;
+  border-left: 4px solid var(--vermelho);
+  border-radius: var(--raio);
+  color: #7a1a14;
+}

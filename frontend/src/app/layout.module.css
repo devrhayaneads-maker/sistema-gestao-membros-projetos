@@ -1,0 +1,21 @@
+.aplicacao {
+  min-height: 100dvh;
+}
+
+.conteudo {
+  width: 100%;
+  max-width: 72rem;
+  padding: var(--espaco-5) var(--espaco-4) var(--espaco-7);
+}
+
+/* Em telas largas o menu fica fixo na lateral. */
+@media (min-width: 56rem) {
+  .aplicacao {
+    display: grid;
+    grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+  }
+
+  .conteudo {
+    padding: var(--espaco-6) var(--espaco-7) var(--espaco-7);
+  }
+}

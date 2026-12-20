@@ -1,0 +1,24 @@
+.dialogo {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: var(--espaco-5);
+  border: 0;
+  border-radius: var(--raio-grande);
+  color: var(--tinta);
+}
+
+.dialogo::backdrop {
+  background: rgb(27 36 64 / 0.55);
+}
+
+.conteudo {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-3);
+}

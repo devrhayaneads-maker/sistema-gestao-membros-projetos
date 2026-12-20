@@ -1,0 +1,32 @@
+.formulario {
+  display: grid;
+  gap: var(--espaco-5);
+  max-width: 42rem;
+  padding: var(--espaco-5);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+}
+
+.campos {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+.linha {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+}
+
+@media (min-width: 36rem) {
+  .linha {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

@@ -1,0 +1,78 @@
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2) var(--espaco-5);
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--tinta);
+  color: #fff;
+}
+
+/* Sobre o fundo escuro, o foco usa o amarelo da marca. */
+.barra :focus-visible {
+  outline-color: var(--carga);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.lista {
+  display: flex;
+  gap: var(--espaco-1);
+}
+
+.link {
+  display: block;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio);
+  color: #c9d0e4;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* Página atual: marcada pelo atributo aria-current, que também informa leitores de tela. */
+.link[aria-current='page'] {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 -3px 0 var(--carga);
+}
+
+@media (min-width: 56rem) {
+  .barra {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--espaco-6);
+    height: 100dvh;
+    padding: var(--espaco-5) var(--espaco-4);
+  }
+
+  .marca {
+    padding: 0 var(--espaco-3);
+  }
+
+  .lista {
+    flex-direction: column;
+  }
+
+  .link[aria-current='page'] {
+    box-shadow: inset 3px 0 0 var(--carga);
+  }
+}

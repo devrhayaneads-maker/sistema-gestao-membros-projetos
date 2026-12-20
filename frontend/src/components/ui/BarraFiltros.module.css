@@ -1,0 +1,10 @@
+.barra {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+@media (min-width: 36rem) {
+  .barra {
+    grid-template-columns: minmax(0, 26rem) 12rem;
+  }
+}

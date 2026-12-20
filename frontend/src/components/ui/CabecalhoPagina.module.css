@@ -1,0 +1,35 @@
+.cabecalho {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.voltar {
+  justify-self: start;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+}
+
+.titulo {
+  display: grid;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.descricao {
+  max-width: 40rem;
+  color: var(--tinta-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+}
