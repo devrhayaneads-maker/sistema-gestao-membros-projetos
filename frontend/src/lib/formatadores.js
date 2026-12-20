@@ -1,5 +1,3 @@
-// Funções de formatação de textos exibidos na interface.
-
 // '2026-09-01' -> '01/09/2026'. Devolve texto vazio quando não há data.
 export function formatarData(data) {
   if (!data) {

@@ -9,6 +9,7 @@ Projeto Integrador Final da trilha de capacitação.
 - [Objetivo](#objetivo)
 - [Descrição da solução](#descrição-da-solução)
 - [Principais funcionalidades](#principais-funcionalidades)
+- [Identidade visual](#identidade-visual)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Banco de dados](#banco-de-dados)
@@ -68,6 +69,21 @@ Navegador                     Servidor                        Banco de dados
 - Telas específicas para listas vazias, buscas sem resultado e registros inexistentes.
 - Layout responsivo: em telas pequenas o menu vai para o topo e as tabelas viram blocos.
 
+## Identidade visual
+
+A interface segue o Manual de Identidade Visual da Proton.
+
+| Elemento                 | Aplicação na interface                                             |
+| ------------------------ | ------------------------------------------------------------------ |
+| Roxo Primário `#6A0DAD`  | Botões principais, etiqueta "Em andamento", foco e links           |
+| Roxo Escuro `#3C096C`    | Menu de navegação (em degradê com o roxo primário) e títulos       |
+| Roxo Claro `#C77DFF`     | Destaques sobre o fundo roxo, como o item ativo do menu            |
+| Rosa Accent `#B464D3`    | Detalhes decorativos das trilhas de circuito                       |
+| Tipografia Poppins       | Bold nos títulos, SemiBold nos subtítulos e Regular nos textos     |
+| Logotipo                 | Símbolo do átomo com o nome, sempre sobre uma superfície clara     |
+
+As cores são definidas uma única vez, como variáveis CSS, em [`frontend/src/app/globals.css`](frontend/src/app/globals.css). Verde e vermelho aparecem apenas para indicar situação (sucesso, erro, concluído, cancelado).
+
 ## Tecnologias utilizadas
 
 | Camada   | Tecnologias                                                        |
@@ -104,6 +120,7 @@ Navegador                     Servidor                        Banco de dados
 │       │   ├── page.js           # início: quadro de responsáveis
 │       │   ├── membros/          # lista, novo, [id] (detalhes) e [id]/editar
 │       │   └── projetos/         # lista, novo, [id] (detalhes) e [id]/editar
+│       ├── assets/               # logotipo
 │       ├── components/
 │       │   ├── ui/               # componentes reutilizáveis (botão, campo, tabela, avisos...)
 │       │   ├── layout/           # menu de navegação e logo

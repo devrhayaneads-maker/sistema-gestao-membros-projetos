@@ -11,10 +11,9 @@ import { plural } from '@/lib/formatadores';
 import { listarMembros } from '@/services/membros';
 import { listarProjetos } from '@/services/projetos';
 
-// Busca membros e projetos ao mesmo tempo. Definida fora do componente para não mudar a cada renderização.
+// Definida fora do componente para ser a mesma função em todas as renderizações.
 const carregarVisaoGeral = () => Promise.all([listarMembros(), listarProjetos()]);
 
-// Frase de resumo usada como título da página.
 function resumir(membros, projetos) {
   const ativos = membros.filter((membro) => membro.status === 'ativo').length;
   const abertos = projetos.filter((projeto) => STATUS_PROJETO_ABERTO.includes(projeto.status));

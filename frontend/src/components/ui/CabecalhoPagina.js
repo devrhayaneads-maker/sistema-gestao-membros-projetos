@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import estilos from './CabecalhoPagina.module.css';
 
-// Topo de cada página: link de retorno (opcional), título, descrição e ações (children).
-// "voltar" tem o formato { href, rotulo }.
 export default function CabecalhoPagina({ titulo, descricao, voltar, children }) {
   return (
     <header className={estilos.cabecalho}>

@@ -35,10 +35,6 @@ function paraApi(valores) {
   };
 }
 
-// Formulário de projeto, usado no cadastro e na edição.
-//   projeto: dados atuais (somente na edição)
-//   membros: lista de membros para a escolha do responsável
-//   aoSalvar: função assíncrona que envia os dados para a API
 export default function FormularioProjeto({ projeto, membros, aoSalvar, hrefCancelar }) {
   const formulario = useFormulario({
     valoresIniciais: projeto ? paraFormulario(projeto) : PROJETO_NOVO,

@@ -1,10 +1,6 @@
 import estilos from './Tabela.module.css';
 
-// Tabela genérica, usada nas listagens de membros e de projetos.
-//   legenda: descrição da tabela para leitores de tela
-//   colunas: lista de { titulo, celula }, em que "celula" recebe a linha e devolve o conteúdo
-//   linhas: lista de registros (cada um com "id")
-// Em telas pequenas cada linha vira um bloco, com o título da coluna ao lado do valor.
+// colunas: lista de { titulo, celula }; "celula" recebe a linha e devolve o conteúdo exibido.
 export default function Tabela({ legenda, colunas, linhas }) {
   return (
     <div className={estilos.moldura}>

@@ -3,14 +3,14 @@
   align-items: center;
   gap: var(--espaco-3);
   padding: var(--espaco-5) 0;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .giro {
   width: 1.25rem;
   height: 1.25rem;
   border: 2px solid var(--linha);
-  border-top-color: var(--tinta);
+  border-top-color: var(--roxo);
   border-radius: 50%;
   animation: girar 0.8s linear infinite;
 }

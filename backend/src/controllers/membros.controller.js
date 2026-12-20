@@ -1,4 +1,3 @@
-// Controllers: recebem a requisição já validada, chamam o service e montam a resposta HTTP.
 import * as membrosService from '../services/membros.service.js';
 
 export async function listar(req, res) {

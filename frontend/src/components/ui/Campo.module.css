@@ -11,7 +11,7 @@
 
 .opcional {
   font-weight: 400;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .controle {
@@ -19,7 +19,8 @@
   min-height: 2.75rem;
   padding: var(--espaco-2) var(--espaco-3);
   background: var(--superficie);
-  border: 1px solid #b9c1d6;
+  border: 1px solid var(--borda);
+  font-size: 1rem;
   border-radius: var(--raio);
 }
 
@@ -29,7 +30,7 @@ textarea.controle {
 }
 
 .controle:hover {
-  border-color: var(--tinta-suave);
+  border-color: var(--roxo);
 }
 
 .controle[aria-invalid='true'] {
@@ -46,5 +47,5 @@ textarea.controle {
 }
 
 .dica {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }

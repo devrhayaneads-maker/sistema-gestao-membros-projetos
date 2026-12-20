@@ -1,8 +1,6 @@
-// Acesso à tabela "membros". Somente este arquivo conhece o SQL dos membros.
 import { pool } from '../config/database.js';
 import { contem, where } from './sql.js';
 
-// Cada membro é devolvido com a quantidade de projetos pelos quais é responsável.
 const SELECT_MEMBRO = `
   SELECT m.id, m.nome, m.email, m.cargo, m.status, COUNT(p.id) AS total_projetos
   FROM membros m

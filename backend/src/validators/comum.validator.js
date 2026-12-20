@@ -8,7 +8,6 @@ export const idSchema = z.object({
     .positive('Identificador inválido.'),
 });
 
-// Texto usado nos filtros de busca das listagens.
 export const buscaSchema = z
   .string()
   .trim()

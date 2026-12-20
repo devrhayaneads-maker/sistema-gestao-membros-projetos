@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { STATUS_PROJETO } from '../constantes.js';
 import { buscaSchema } from './comum.validator.js';
 
-// Dados aceitos no cadastro e na edição de um projeto.
 // As datas trafegam como texto no formato AAAA-MM-DD, por isso podem ser comparadas diretamente.
 export const projetoSchema = z
   .object({
@@ -22,7 +21,6 @@ export const projetoSchema = z
 
     data_inicio: z.iso.date({ error: 'Informe uma data de início válida.' }),
 
-    // Opcional: quando não é enviada, fica como null.
     data_termino: z.iso
       .date({ error: 'Informe uma data de término válida.' })
       .nullable()
@@ -42,7 +40,6 @@ export const projetoSchema = z
     path: ['data_termino'],
   });
 
-// Filtros aceitos na listagem: /projetos?status=em_andamento&busca=site
 export const filtrosProjetoSchema = z.object({
   status: z.enum(STATUS_PROJETO, { error: 'Status inválido.' }).optional(),
   busca: buscaSchema,

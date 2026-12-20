@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 
 const SEM_RESPOSTA = { dados: null, erro: null, consultar: null, tentativa: 0 };
 
-// Busca dados na API e informa o estado da consulta: carregando, erro ou dados.
-//
 // "consultar" é uma função que devolve uma Promise com os dados. A busca é refeita
 // sempre que essa função muda; por isso as páginas a criam com useCallback, indicando
 // os valores dos quais ela depende (o id da URL, os filtros etc.).

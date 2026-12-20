@@ -1,11 +1,8 @@
-// Validações dos formulários, feitas no navegador antes de enviar os dados.
-// Cada função devolve um objeto { campo: 'mensagem' }; vazio significa que está tudo certo.
 // A API repete essas validações, pois é ela quem garante a integridade dos dados.
 import { STATUS_PROJETO_ABERTO } from './constantes';
 
 const FORMATO_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Confere um texto obrigatório com tamanho mínimo. Devolve a mensagem de erro ou undefined.
 function validarTexto(valor, minimo, mensagemVazio, mensagemCurto) {
   const texto = valor.trim();
   if (texto.length === 0) {
@@ -17,7 +14,6 @@ function validarTexto(valor, minimo, mensagemVazio, mensagemCurto) {
   return undefined;
 }
 
-// Remove do objeto os campos sem erro.
 function somenteErros(erros) {
   return Object.fromEntries(Object.entries(erros).filter(([, mensagem]) => mensagem));
 }

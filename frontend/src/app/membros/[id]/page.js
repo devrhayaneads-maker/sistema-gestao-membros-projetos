@@ -18,7 +18,6 @@ const VOLTAR = { href: '/membros', rotulo: 'Voltar para membros' };
 export default function PaginaDetalhesMembro() {
   const { id } = useParams();
 
-  // Busca o membro e os projetos dele ao mesmo tempo.
   const consultar = useCallback(
     () => Promise.all([buscarMembro(id), listarProjetosDoMembro(id)]),
     [id],

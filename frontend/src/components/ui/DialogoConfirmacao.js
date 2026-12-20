@@ -5,9 +5,7 @@ import Aviso from './Aviso';
 import Botao from './Botao';
 import estilos from './DialogoConfirmacao.module.css';
 
-// Janela de confirmação para ações que não podem ser desfeitas.
 // Usa o elemento <dialog> do HTML, que já cuida do foco e da tecla Esc.
-// "aoConfirmar" é uma função assíncrona; se ela falhar, o erro aparece na própria janela.
 export default function DialogoConfirmacao({
   aberto,
   titulo,

@@ -2,10 +2,6 @@
 
 import { useState } from 'react';
 
-// Controla os valores, os erros e o envio de um formulário.
-//   valoresIniciais: objeto com um valor para cada campo
-//   validar: função que recebe os valores e devolve { campo: 'mensagem' }
-//   aoEnviar: função assíncrona chamada com os valores quando estão válidos
 export function useFormulario({ valoresIniciais, validar, aoEnviar }) {
   const [valores, setValores] = useState(valoresIniciais);
   const [erros, setErros] = useState({});

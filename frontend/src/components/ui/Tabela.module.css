@@ -15,7 +15,7 @@
   padding: var(--espaco-3) var(--espaco-4);
   background: var(--superficie-suave);
   border-bottom: 1px solid var(--linha);
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-size: 0.875rem;
   font-weight: 600;
   text-align: left;
@@ -62,7 +62,7 @@
   .tabela td::before {
     content: attr(data-rotulo);
     flex-shrink: 0;
-    color: var(--tinta-suave);
+    color: var(--texto-suave);
     font-size: 0.875rem;
   }
 

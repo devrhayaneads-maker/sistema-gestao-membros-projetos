@@ -11,7 +11,6 @@ import { useConsulta } from '@/hooks/useConsulta';
 import { listarMembros } from '@/services/membros';
 import { criarProjeto } from '@/services/projetos';
 
-// Os membros são necessários para a escolha do responsável.
 const carregarMembros = () => listarMembros();
 
 export default function PaginaNovoProjeto() {

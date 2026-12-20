@@ -13,7 +13,6 @@ const COLUNAS = [
   },
 ];
 
-// Tabela de membros. O nome de cada membro leva à página de detalhes.
 export default function ListaMembros({ membros }) {
   return <Tabela legenda="Membros cadastrados" colunas={COLUNAS} linhas={membros} />;
 }

@@ -1,9 +1,7 @@
 import { useId } from 'react';
 import estilos from './Campo.module.css';
 
-// Campo de formulário: rótulo + controle + mensagem de erro (ou dica).
 // "como" define o elemento usado: 'input' (padrão), 'select' ou 'textarea'.
-// As demais propriedades (name, value, onChange, type...) vão direto para o controle.
 export default function Campo({
   rotulo,
   erro,

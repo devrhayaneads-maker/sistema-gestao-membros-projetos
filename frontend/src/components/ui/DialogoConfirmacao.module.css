@@ -3,11 +3,11 @@
   padding: var(--espaco-5);
   border: 0;
   border-radius: var(--raio-grande);
-  color: var(--tinta);
+  color: var(--texto);
 }
 
 .dialogo::backdrop {
-  background: rgb(27 36 64 / 0.55);
+  background: rgb(60 9 108 / 0.55);
 }
 
 .conteudo {

@@ -6,9 +6,6 @@ import Botao from './Botao';
 import DialogoConfirmacao from './DialogoConfirmacao';
 import { useNotificacao } from './Notificacoes';
 
-// Botão "Excluir" com confirmação. Depois de excluir, avisa o sucesso e volta para a listagem.
-//   excluir: função assíncrona que chama a API
-//   destino: página aberta após a exclusão
 export default function BotaoExcluir({ titulo, descricao, excluir, mensagemDeSucesso, destino }) {
   const [confirmando, setConfirmando] = useState(false);
   const router = useRouter();

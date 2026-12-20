@@ -1,4 +1,3 @@
-// Regras de negócio dos projetos.
 import { STATUS_PROJETO_ABERTO } from '../constantes.js';
 import { ErroApp } from '../errors/ErroApp.js';
 import * as membrosRepository from '../repositories/membros.repository.js';
