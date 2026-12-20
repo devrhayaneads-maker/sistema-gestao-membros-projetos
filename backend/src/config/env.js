@@ -9,8 +9,8 @@ const usarSsl = process.env.DB_SSL === 'true';
 export const env = {
   porta: Number(process.env.PORT) || 3333,
   origensPermitidas: origens.split(',').map((origem) => origem.trim()),
-  // Bancos gratuitos aceitam poucas conexões simultâneas; em produção o limite é menor.
-  limiteDeConexoes: Number(process.env.DB_CONNECTION_LIMIT) || 10,
+  // Com DB_POOL=false, cada consulta abre e fecha a própria conexão (ver config/database.js).
+  usarPool: process.env.DB_POOL !== 'false',
   banco: {
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT) || 3306,

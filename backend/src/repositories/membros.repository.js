@@ -1,4 +1,4 @@
-import { pool } from '../config/database.js';
+import { executar } from '../config/database.js';
 import { contem, where } from './sql.js';
 
 const SELECT_MEMBRO = `
@@ -19,7 +19,7 @@ export async function listar({ status, busca } = {}) {
     parametros.busca = contem(busca);
   }
 
-  const [membros] = await pool.execute(
+  const [membros] = await executar(
     `${SELECT_MEMBRO} ${where(condicoes)} GROUP BY m.id ORDER BY m.nome`,
     parametros,
   );
@@ -27,17 +27,17 @@ export async function listar({ status, busca } = {}) {
 }
 
 export async function buscarPorId(id) {
-  const [membros] = await pool.execute(`${SELECT_MEMBRO} WHERE m.id = :id GROUP BY m.id`, { id });
+  const [membros] = await executar(`${SELECT_MEMBRO} WHERE m.id = :id GROUP BY m.id`, { id });
   return membros[0] ?? null;
 }
 
 export async function buscarPorEmail(email) {
-  const [membros] = await pool.execute('SELECT id FROM membros WHERE email = :email', { email });
+  const [membros] = await executar('SELECT id FROM membros WHERE email = :email', { email });
   return membros[0] ?? null;
 }
 
 export async function criar({ nome, email, cargo, status }) {
-  const [resultado] = await pool.execute(
+  const [resultado] = await executar(
     'INSERT INTO membros (nome, email, cargo, status) VALUES (:nome, :email, :cargo, :status)',
     { nome, email, cargo, status },
   );
@@ -45,7 +45,7 @@ export async function criar({ nome, email, cargo, status }) {
 }
 
 export async function atualizar(id, { nome, email, cargo, status }) {
-  await pool.execute(
+  await executar(
     `UPDATE membros
      SET nome = :nome, email = :email, cargo = :cargo, status = :status
      WHERE id = :id`,
@@ -54,5 +54,5 @@ export async function atualizar(id, { nome, email, cargo, status }) {
 }
 
 export async function remover(id) {
-  await pool.execute('DELETE FROM membros WHERE id = :id', { id });
+  await executar('DELETE FROM membros WHERE id = :id', { id });
 }
