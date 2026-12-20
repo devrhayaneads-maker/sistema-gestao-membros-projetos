@@ -4,10 +4,8 @@ import Carregando from './Carregando';
 import estilos from './Consulta.module.css';
 import EstadoVazio from './EstadoVazio';
 
-// Exibe o estado de uma consulta à API (objeto devolvido pelo hook useConsulta):
-// carregando, erro ou os dados. Os dados são entregues à função passada como filho:
+// Os dados são entregues à função passada como filho:
 //   <Consulta consulta={consulta}>{(membros) => <ListaMembros membros={membros} />}</Consulta>
-// "voltar" ({ href, rotulo }) é o link oferecido quando o registro não existe.
 export default function Consulta({ consulta, voltar, children }) {
   const { dados, erro, carregando, recarregar } = consulta;
 

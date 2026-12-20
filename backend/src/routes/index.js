@@ -5,7 +5,6 @@ import projetosRoutes from './projetos.routes.js';
 
 const router = Router();
 
-// Verificação rápida: confirma que a API está no ar e consegue acessar o banco.
 router.get('/health', async (req, res) => {
   await testarConexao();
   res.json({ status: 'ok' });

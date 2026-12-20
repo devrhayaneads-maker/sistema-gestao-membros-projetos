@@ -3,8 +3,6 @@ import Etiqueta from '@/components/ui/Etiqueta';
 import Pessoa from '@/components/ui/Pessoa';
 import estilos from './QuadroResponsaveis.module.css';
 
-// Quadro da página inicial: cada membro ao lado dos projetos pelos quais é responsável.
-// É a visão do relacionamento entre as duas entidades do sistema.
 export default function QuadroResponsaveis({ membros, projetos }) {
   const responsaveis = membros
     .map((membro) => ({

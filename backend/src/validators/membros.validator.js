@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { STATUS_MEMBRO } from '../constantes.js';
 import { buscaSchema } from './comum.validator.js';
 
-// Dados aceitos no cadastro e na edição de um membro.
 export const membroSchema = z.object({
   nome: z
     .string({ error: 'Informe o nome.' })
@@ -26,7 +25,6 @@ export const membroSchema = z.object({
   status: z.enum(STATUS_MEMBRO, { error: 'Selecione um status válido.' }),
 });
 
-// Filtros aceitos na listagem: /membros?status=ativo&busca=ana
 export const filtrosMembroSchema = z.object({
   status: z.enum(STATUS_MEMBRO, { error: 'Status inválido.' }).optional(),
   busca: buscaSchema,

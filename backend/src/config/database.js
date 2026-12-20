@@ -1,7 +1,6 @@
 import mysql from 'mysql2/promise';
 import { env } from './env.js';
 
-// Pool de conexões compartilhado por toda a aplicação.
 export const pool = mysql.createPool({
   ...env.banco,
   waitForConnections: true,

@@ -1,4 +1,3 @@
-// Chamadas à API relacionadas a membros.
 import { requisitar } from './api';
 
 export const listarMembros = (filtros) => requisitar('/membros', { parametros: filtros });

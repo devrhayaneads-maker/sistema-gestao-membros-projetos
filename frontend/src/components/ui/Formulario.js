@@ -2,9 +2,6 @@ import Aviso from './Aviso';
 import Botao from './Botao';
 import estilos from './Formulario.module.css';
 
-// Estrutura comum dos formulários de cadastro e edição: mensagem de erro geral,
-// campos (children) e os botões de salvar e cancelar.
-// "formulario" é o objeto devolvido pelo hook useFormulario.
 export default function Formulario({ formulario, rotuloSalvar, hrefCancelar, children }) {
   return (
     // noValidate: as mensagens de validação são as da aplicação, não as do navegador.
@@ -23,7 +20,6 @@ export default function Formulario({ formulario, rotuloSalvar, hrefCancelar, chi
   );
 }
 
-// Coloca campos lado a lado em telas largas (por exemplo, as duas datas do projeto).
 export function LinhaDeCampos({ children }) {
   return <div className={estilos.linha}>{children}</div>;
 }

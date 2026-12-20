@@ -15,7 +15,6 @@ export default function PaginaEditarProjeto() {
   const router = useRouter();
   const notificar = useNotificacao();
 
-  // Busca o projeto e a lista de membros (para a escolha do responsável) ao mesmo tempo.
   const consultar = useCallback(() => Promise.all([buscarProjeto(id), listarMembros()]), [id]);
   const consulta = useConsulta(consultar);
 

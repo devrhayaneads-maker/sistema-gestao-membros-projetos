@@ -1,4 +1,3 @@
-// Chamadas à API relacionadas a projetos.
 import { requisitar } from './api';
 
 export const listarProjetos = (filtros) => requisitar('/projetos', { parametros: filtros });

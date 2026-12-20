@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useConsulta } from './useConsulta';
 
-// Devolve o valor somente depois que ele para de mudar por alguns instantes.
 // Evita chamar a API a cada letra digitada no campo de busca.
 function useValorAtrasado(valor, atraso = 300) {
   const [valorAtrasado, setValorAtrasado] = useState(valor);
@@ -16,8 +15,6 @@ function useValorAtrasado(valor, atraso = 300) {
   return valorAtrasado;
 }
 
-// Estado comum das páginas de listagem: filtros (busca e status) + consulta à API.
-// "listar" é a função do serviço que recebe os filtros, como listarMembros.
 export function useLista(listar) {
   const [busca, setBusca] = useState('');
   const [status, setStatus] = useState('');

@@ -1,4 +1,3 @@
-// Regras de negócio dos membros.
 import { STATUS_PROJETO_ABERTO } from '../constantes.js';
 import { ErroApp } from '../errors/ErroApp.js';
 import * as membrosRepository from '../repositories/membros.repository.js';
@@ -18,13 +17,11 @@ export async function buscarPorId(id) {
   return membro;
 }
 
-// Relacionamento: projetos pelos quais o membro é responsável.
 export async function listarProjetos(id) {
   await buscarPorId(id);
   return projetosRepository.listar({ responsavelId: id });
 }
 
-// Regra: dois membros não podem ter o mesmo e-mail.
 async function garantirEmailDisponivel(email, idDoProprioMembro) {
   const existente = await membrosRepository.buscarPorEmail(email);
   if (existente && existente.id !== idDoProprioMembro) {

@@ -1,6 +1,5 @@
 import { ErroApp } from '../errors/ErroApp.js';
 
-// Códigos de erro do MySQL que indicam problema de acesso ao banco.
 const ERROS_DE_CONEXAO = [
   'ECONNREFUSED',
   'ECONNRESET',
@@ -12,7 +11,6 @@ const ERROS_DE_CONEXAO = [
   'ER_NO_SUCH_TABLE',
 ];
 
-// Transforma qualquer erro em um ErroApp, para que a resposta tenha sempre o mesmo formato.
 function converterErro(erro) {
   if (erro instanceof ErroApp) {
     return erro;
@@ -50,7 +48,6 @@ export function rotaNaoEncontrada(req, res, next) {
   next(ErroApp.naoEncontrado(`Rota não encontrada: ${req.method} ${req.originalUrl}`));
 }
 
-// Middleware final: recebe todos os erros lançados nas rotas e devolve a resposta em JSON.
 // O Express identifica um middleware de erro pelos quatro parâmetros.
 export function tratarErros(erro, req, res, next) {
   const erroApp = converterErro(erro);

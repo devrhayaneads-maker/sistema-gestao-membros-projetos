@@ -1,4 +1,3 @@
-// Centraliza a leitura das variáveis de ambiente (arquivo .env) com valores padrão.
 import 'dotenv/config';
 
 const origens = process.env.CORS_ORIGIN || 'http://localhost:3000';

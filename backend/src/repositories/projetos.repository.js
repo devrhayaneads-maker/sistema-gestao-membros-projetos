@@ -1,8 +1,6 @@
-// Acesso à tabela "projetos". Somente este arquivo conhece o SQL dos projetos.
 import { pool } from '../config/database.js';
 import { contem, where } from './sql.js';
 
-// O INNER JOIN traz, junto de cada projeto, os dados do membro responsável.
 const SELECT_PROJETO = `
   SELECT p.id, p.nome, p.descricao, p.status, p.data_inicio, p.data_termino, p.responsavel_id,
          m.nome AS responsavel_nome, m.email AS responsavel_email,
@@ -10,7 +8,6 @@ const SELECT_PROJETO = `
   FROM projetos p
   INNER JOIN membros m ON m.id = p.responsavel_id`;
 
-// Converte a linha "plana" do banco em um projeto com o objeto "responsavel" aninhado.
 function montarProjeto(linha) {
   const {
     responsavel_nome,

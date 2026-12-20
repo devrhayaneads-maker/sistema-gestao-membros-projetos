@@ -7,7 +7,6 @@ const TEMPO_DE_EXIBICAO = 5000;
 
 const ContextoDeNotificacao = createContext(() => {});
 
-// Disponibiliza para toda a aplicação a função que exibe um aviso de sucesso.
 // Como fica no layout raiz, o aviso continua visível ao trocar de página
 // (por exemplo, depois de salvar um cadastro e ser redirecionado).
 export function ProvedorNotificacoes({ children }) {
@@ -17,7 +16,6 @@ export function ProvedorNotificacoes({ children }) {
     setNotificacao({ id: Date.now(), mensagem });
   }, []);
 
-  // O aviso some sozinho depois de alguns segundos.
   useEffect(() => {
     if (!notificacao) {
       return undefined;
@@ -52,7 +50,6 @@ export function ProvedorNotificacoes({ children }) {
   );
 }
 
-// Uso: const notificar = useNotificacao(); notificar('Membro cadastrado.');
 export function useNotificacao() {
   return useContext(ContextoDeNotificacao);
 }
