@@ -27,7 +27,9 @@ export default function QuadroResponsaveis({ membros, projetos }) {
             <ul className={estilos.projetos}>
               {projetosDoMembro.map((projeto) => (
                 <li key={projeto.id} className={estilos.projeto}>
-                  <Link href={`/projetos/${projeto.id}`}>{projeto.nome}</Link>
+                  <Link href={`/projetos/${projeto.id}`} className={estilos.linkDoProjeto}>
+                    {projeto.nome}
+                  </Link>
                   <Etiqueta status={projeto.status} />
                 </li>
               ))}
