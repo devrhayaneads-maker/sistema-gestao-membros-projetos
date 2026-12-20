@@ -1,4 +1,4 @@
-import { pool } from '../config/database.js';
+import { executar } from '../config/database.js';
 import { contem, where } from './sql.js';
 
 const SELECT_PROJETO = `
@@ -46,7 +46,7 @@ export async function listar({ status, busca, responsavelId } = {}) {
     parametros.responsavelId = responsavelId;
   }
 
-  const [linhas] = await pool.execute(
+  const [linhas] = await executar(
     `${SELECT_PROJETO} ${where(condicoes)} ORDER BY p.data_inicio DESC, p.nome`,
     parametros,
   );
@@ -54,12 +54,12 @@ export async function listar({ status, busca, responsavelId } = {}) {
 }
 
 export async function buscarPorId(id) {
-  const [linhas] = await pool.execute(`${SELECT_PROJETO} WHERE p.id = :id`, { id });
+  const [linhas] = await executar(`${SELECT_PROJETO} WHERE p.id = :id`, { id });
   return linhas[0] ? montarProjeto(linhas[0]) : null;
 }
 
 export async function criar({ nome, descricao, status, data_inicio, data_termino, responsavel_id }) {
-  const [resultado] = await pool.execute(
+  const [resultado] = await executar(
     `INSERT INTO projetos (nome, descricao, status, data_inicio, data_termino, responsavel_id)
      VALUES (:nome, :descricao, :status, :data_inicio, :data_termino, :responsavel_id)`,
     { nome, descricao, status, data_inicio, data_termino, responsavel_id },
@@ -71,7 +71,7 @@ export async function atualizar(
   id,
   { nome, descricao, status, data_inicio, data_termino, responsavel_id },
 ) {
-  await pool.execute(
+  await executar(
     `UPDATE projetos
      SET nome = :nome, descricao = :descricao, status = :status,
          data_inicio = :data_inicio, data_termino = :data_termino,
@@ -82,5 +82,5 @@ export async function atualizar(
 }
 
 export async function remover(id) {
-  await pool.execute('DELETE FROM projetos WHERE id = :id', { id });
+  await executar('DELETE FROM projetos WHERE id = :id', { id });
 }
