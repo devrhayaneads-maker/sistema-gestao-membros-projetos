@@ -1,0 +1,51 @@
+.quadro {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+.lista {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+}
+
+.linha {
+  display: grid;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
+  border-bottom: 1px solid var(--linha);
+}
+
+.linha:last-child {
+  border-bottom: 0;
+}
+
+.projetos {
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.projeto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2) var(--espaco-3);
+}
+
+.disponiveis {
+  color: var(--tinta-suave);
+}
+
+/* Telas largas: membro à esquerda e seus projetos à direita. */
+@media (min-width: 48rem) {
+  .linha {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--espaco-5);
+    padding: var(--espaco-4) var(--espaco-5);
+  }
+
+  .projetos {
+    padding-top: var(--espaco-1);
+  }
+}
