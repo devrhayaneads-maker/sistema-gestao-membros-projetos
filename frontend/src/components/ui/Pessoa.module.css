@@ -1,0 +1,36 @@
+.pessoa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-width: 0;
+  text-align: left;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #dfe5f3;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.texto {
+  display: grid;
+  min-width: 0;
+}
+
+.nome {
+  font-weight: 600;
+}
+
+.detalhe {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

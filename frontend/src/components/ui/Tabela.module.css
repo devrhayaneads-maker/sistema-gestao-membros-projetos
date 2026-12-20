@@ -1,0 +1,80 @@
+.moldura {
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela th {
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--superficie-suave);
+  border-bottom: 1px solid var(--linha);
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: var(--espaco-3) var(--espaco-4);
+  border-bottom: 1px solid var(--linha);
+  vertical-align: middle;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Telas pequenas: sem cabeçalho; cada linha vira um bloco e o título da coluna
+   (atributo data-rotulo) aparece ao lado do valor. */
+@media (max-width: 47.99rem) {
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tr {
+    display: block;
+    padding: var(--espaco-3) var(--espaco-4);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .tabela tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .tabela td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-4);
+    padding: var(--espaco-1) 0;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .tabela td::before {
+    content: attr(data-rotulo);
+    flex-shrink: 0;
+    color: var(--tinta-suave);
+    font-size: 0.875rem;
+  }
+
+  /* A primeira coluna identifica o registro e ocupa a linha inteira, sem título. */
+  .tabela td:first-child {
+    display: block;
+    padding-bottom: var(--espaco-2);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .tabela td:first-child::before {
+    content: none;
+  }
+}

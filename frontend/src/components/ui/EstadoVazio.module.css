@@ -1,0 +1,25 @@
+.vazio {
+  display: grid;
+  justify-items: start;
+  gap: var(--espaco-2);
+  padding: var(--espaco-6) var(--espaco-5);
+  background: var(--superficie);
+  border: 1px dashed #b9c1d6;
+  border-radius: var(--raio-grande);
+}
+
+.titulo {
+  font-size: 1.125rem;
+}
+
+.descricao {
+  max-width: 36rem;
+  color: var(--tinta-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-3);
+}

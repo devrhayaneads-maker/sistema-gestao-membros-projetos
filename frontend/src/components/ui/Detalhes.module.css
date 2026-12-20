@@ -1,0 +1,15 @@
+.detalhes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--espaco-5);
+  padding: var(--espaco-5);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+}
+
+.termo {
+  margin-bottom: var(--espaco-1);
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,53 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Ação principal da tela: amarelo da marca. */
+.primario {
+  background: var(--carga);
+  color: var(--tinta);
+}
+
+.primario:hover:not(:disabled) {
+  background: var(--carga-forte);
+}
+
+.secundario {
+  background: var(--superficie);
+  border-color: #b9c1d6;
+}
+
+.secundario:hover:not(:disabled) {
+  border-color: var(--tinta-suave);
+  background: var(--superficie-suave);
+}
+
+/* Ações destrutivas, como excluir. */
+.perigo {
+  background: var(--superficie);
+  border-color: #e3b4b0;
+  color: var(--vermelho);
+}
+
+.perigo:hover:not(:disabled) {
+  background: var(--vermelho-fundo);
+}

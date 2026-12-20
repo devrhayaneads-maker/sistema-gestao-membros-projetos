@@ -1,0 +1,50 @@
+.campo {
+  display: grid;
+  gap: var(--espaco-1);
+  min-width: 0;
+}
+
+.rotulo {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--tinta-suave);
+}
+
+.controle {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--superficie);
+  border: 1px solid #b9c1d6;
+  border-radius: var(--raio);
+}
+
+textarea.controle {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.controle:hover {
+  border-color: var(--tinta-suave);
+}
+
+.controle[aria-invalid='true'] {
+  border-color: var(--vermelho);
+}
+
+.erro,
+.dica {
+  font-size: 0.875rem;
+}
+
+.erro {
+  color: var(--vermelho);
+}
+
+.dica {
+  color: var(--tinta-suave);
+}
