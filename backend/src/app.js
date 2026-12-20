@@ -1,13 +1,21 @@
 import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
 import { env } from './config/env.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/erros.js';
 import rotas from './routes/index.js';
 
 const app = express();
 
-app.use(cors({ origin: env.origensPermitidas }));
-app.use(express.json());
+// O helmet acrescenta cabeçalhos de segurança às respostas e remove o X-Powered-By.
+// Como a API é consumida por outro domínio (o frontend), os recursos são liberados para cross-origin.
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+// Só o endereço do frontend pode chamar a API a partir de um navegador.
+app.use(cors({ origin: env.origensPermitidas, methods: ['GET', 'POST', 'PUT', 'DELETE'] }));
+
+// Nenhum cadastro legítimo chega perto de 20 KB; corpos maiores são recusados.
+app.use(express.json({ limit: '20kb' }));
 
 app.use('/api', rotas);
 

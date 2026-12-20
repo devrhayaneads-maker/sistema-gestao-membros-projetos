@@ -107,6 +107,8 @@ Resposta (um projeto):
 5. Dois membros não podem ter o mesmo e-mail.
 6. A data de término não pode ser anterior à data de início.
 7. Projetos concluídos precisam ter data de término.
+8. Um projeto em andamento não pode ter data de início no futuro.
+9. A data de término de um projeto concluído não pode estar no futuro.
 
 ## Erros
 
@@ -131,5 +133,6 @@ Toda resposta de erro tem o mesmo formato:
 | 400    | `DADOS_INVALIDOS`    | Campo obrigatório ausente, valor inválido ou JSON malformado         |
 | 404    | `NAO_ENCONTRADO`     | Registro ou rota inexistente                                         |
 | 409    | `CONFLITO`           | Dados válidos, mas que violam uma regra de negócio (regras 2 a 5)    |
+| 413    | `CORPO_MUITO_GRANDE` | Corpo da requisição maior que o limite de 20 KB                      |
 | 500    | `ERRO_INTERNO`       | Erro inesperado no servidor                                          |
 | 503    | `BANCO_INDISPONIVEL` | A API não conseguiu acessar o banco de dados                         |

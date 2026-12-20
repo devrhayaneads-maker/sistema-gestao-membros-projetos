@@ -19,6 +19,7 @@ Projeto Integrador Final da trilha de capacitação.
 - [Configurações](#configurações)
 - [API](#api)
 - [Validações e tratamento de erros](#validações-e-tratamento-de-erros)
+- [Segurança](#segurança)
 - [Decisões técnicas](#decisões-técnicas)
 - [Deploy](#deploy)
 
@@ -91,7 +92,7 @@ As cores são definidas uma única vez, como variáveis CSS, em [`frontend/src/a
 | Camada   | Tecnologias                                                        |
 | -------- | ------------------------------------------------------------------ |
 | Frontend | Next.js 16 (App Router), React 19, JavaScript, CSS Modules         |
-| Backend  | Node.js, Express 5, mysql2, zod (validação), cors, dotenv          |
+| Backend  | Node.js, Express 5, mysql2, zod (validação), helmet, cors, dotenv  |
 | Banco    | MySQL 8                                                            |
 | Outros   | Git e GitHub, ESLint, Docker Compose (opcional, para o MySQL)      |
 | Deploy   | Vercel (frontend e API) e filess.io (MySQL)                        |
@@ -309,6 +310,8 @@ A documentação completa, com exemplos de requisição e resposta, está em [`b
 5. Dois membros não podem ter o mesmo e-mail.
 6. A data de término não pode ser anterior à data de início.
 7. Projetos concluídos precisam ter data de término.
+8. Um projeto em andamento não pode ter data de início no futuro.
+9. A data de término de um projeto concluído não pode estar no futuro.
 
 ### Onde cada validação acontece
 
@@ -328,6 +331,7 @@ A API sempre responde erros no mesmo formato, com o código HTTP adequado:
 | 400    | Dados inválidos (campo obrigatório, valor inválido, JSON malformado)  |
 | 404    | Registro ou rota inexistente                                          |
 | 409    | Dados válidos, mas em conflito com uma regra de negócio               |
+| 413    | Corpo da requisição maior que o limite de 20 KB                       |
 | 500    | Erro inesperado no servidor                                           |
 | 503    | Banco de dados indisponível                                           |
 
@@ -342,6 +346,25 @@ A API sempre responde erros no mesmo formato, com o código HTTP adequado:
 ```
 
 No frontend, as mensagens de `campos` aparecem ao lado dos campos do formulário e a `mensagem` aparece em um aviso. Se a API estiver fora do ar, a tela informa a falha de comunicação e oferece o botão "Tentar novamente".
+
+## Segurança
+
+| Medida                         | Como foi aplicada                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Dados sensíveis só no servidor | Usuário e senha do banco ficam em variáveis de ambiente da API. O frontend conhece apenas o endereço público da API (`NEXT_PUBLIC_API_URL`); nenhum segredo vai para o navegador nem para o repositório. |
+| Injeção de SQL                 | Todas as consultas usam parâmetros; nenhum valor digitado é concatenado ao SQL.                                      |
+| Entrada validada               | Corpo, parâmetros e filtros passam pelo zod; campos desconhecidos são descartados e o corpo é limitado a 20 KB.      |
+| Conteúdo exibido               | O React escapa os textos: HTML ou script digitado em um campo aparece como texto e não é executado.                  |
+| Cabeçalhos de segurança        | API com `helmet`; frontend com Content-Security-Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`. |
+| CORS                           | A API só aceita chamadas de navegador vindas do endereço do frontend.                                                |
+| Tráfego criptografado          | HTTPS no site e na API, e conexão TLS entre a API e o banco em produção (`DB_SSL=true`).                             |
+| Erros                          | O cliente recebe mensagens genéricas; detalhes técnicos ficam apenas no log do servidor.                             |
+
+### Limitações conhecidas
+
+O enunciado deixa autenticação e permissões fora do escopo. Por isso, qualquer pessoa com o endereço consegue consultar e alterar os dados publicados, e eles são apenas fictícios. Em um sistema real seriam necessários login, controle de acesso e limite de requisições por usuário.
+
+A senha que aparece no `docker-compose.yml` vale somente para o banco local de desenvolvimento, que só aceita conexões do próprio computador.
 
 ## Decisões técnicas
 

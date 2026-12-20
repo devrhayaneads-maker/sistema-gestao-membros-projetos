@@ -35,9 +35,26 @@ export function validarMembro({ nome, email, cargo }) {
   });
 }
 
+// Data de hoje no fuso do navegador, em AAAA-MM-DD (o formato 'en-CA' já sai nessa ordem).
+const dataDeHoje = () => new Date().toLocaleDateString('en-CA');
+
+function validarDataInicio({ status, data_inicio }) {
+  if (!data_inicio) {
+    return 'Informe a data de início.';
+  }
+  return (
+    status === 'em_andamento' &&
+    data_inicio > dataDeHoje() &&
+    'Um projeto em andamento não pode ter data de início no futuro.'
+  );
+}
+
 function validarDataTermino({ status, data_inicio, data_termino }) {
   if (!data_termino) {
     return status === 'concluido' && 'Informe a data de término de um projeto concluído.';
+  }
+  if (status === 'concluido' && data_termino > dataDeHoje()) {
+    return 'A data de término de um projeto concluído não pode estar no futuro.';
   }
   // Datas no formato AAAA-MM-DD podem ser comparadas como texto.
   return (
@@ -75,7 +92,7 @@ export function validarProjeto(projeto, membros) {
       'Informe a descrição.',
       'A descrição deve ter pelo menos 10 caracteres.',
     ),
-    data_inicio: !projeto.data_inicio && 'Informe a data de início.',
+    data_inicio: validarDataInicio(projeto),
     data_termino: validarDataTermino(projeto),
     responsavel_id: validarResponsavel(projeto, membros),
   });
