@@ -23,6 +23,9 @@ function converterErro(erro) {
   if (erro.type === 'entity.parse.failed') {
     return ErroApp.validacao('O corpo da requisição não é um JSON válido.');
   }
+  if (erro.type === 'entity.too.large') {
+    return new ErroApp(413, 'CORPO_MUITO_GRANDE', 'O corpo da requisição é grande demais.');
+  }
 
   // Restrições do banco: última barreira caso uma regra escape das validações da aplicação.
   if (erro.code === 'ER_DUP_ENTRY') {
