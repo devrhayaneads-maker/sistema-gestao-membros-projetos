@@ -10,6 +10,6 @@
 
 .termo {
   margin-bottom: var(--espaco-1);
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-size: 0.875rem;
 }

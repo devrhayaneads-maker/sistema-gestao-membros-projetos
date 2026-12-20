@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Circuito from './Circuito';
 import Logo from './Logo';
 import estilos from './Navegacao.module.css';
 
@@ -16,16 +17,17 @@ function estaAtivo(caminhoAtual, href) {
   return href === '/' ? caminhoAtual === '/' : caminhoAtual.startsWith(href);
 }
 
-// Menu principal: barra no topo em telas pequenas e coluna lateral em telas largas.
 export default function Navegacao() {
   const caminhoAtual = usePathname();
 
   return (
     <header className={estilos.barra}>
-      <Link href="/" className={estilos.marca}>
-        <Logo />
-        Proton
-      </Link>
+      <div className={estilos.marca}>
+        <Link href="/" className={estilos.cartaoDoLogo} aria-label="Proton: ir para o início">
+          <Logo className={estilos.logo} />
+        </Link>
+        <p className={estilos.descricao}>Gestão de membros e projetos</p>
+      </div>
 
       <nav aria-label="Principal">
         <ul className={estilos.lista}>
@@ -42,6 +44,8 @@ export default function Navegacao() {
           ))}
         </ul>
       </nav>
+
+      <Circuito className={estilos.circuito} />
     </header>
   );
 }

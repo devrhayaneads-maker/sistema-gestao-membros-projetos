@@ -2,10 +2,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.5rem;
-  padding: var(--espaco-2) var(--espaco-4);
+  min-height: 2.625rem;
+  padding: var(--espaco-2) var(--espaco-5);
   border: 1px solid transparent;
-  border-radius: var(--raio);
+  border-radius: var(--raio-total);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -13,7 +13,8 @@
   cursor: pointer;
   transition:
     background-color 0.15s,
-    border-color 0.15s;
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .botao:disabled {
@@ -21,31 +22,37 @@
   cursor: not-allowed;
 }
 
-/* Ação principal da tela: amarelo da marca. */
+.primario,
+.primario:hover {
+  color: #fff;
+}
+
 .primario {
-  background: var(--carga);
-  color: var(--tinta);
+  background: var(--roxo);
 }
 
 .primario:hover:not(:disabled) {
-  background: var(--carga-forte);
+  background: var(--roxo-escuro);
 }
 
 .secundario {
   background: var(--superficie);
-  border-color: #b9c1d6;
+  border-color: var(--roxo);
+  color: var(--roxo);
 }
 
 .secundario:hover:not(:disabled) {
-  border-color: var(--tinta-suave);
-  background: var(--superficie-suave);
+  background: var(--lilas);
 }
 
-/* Ações destrutivas, como excluir. */
+.perigo,
+.perigo:hover {
+  color: var(--vermelho);
+}
+
 .perigo {
   background: var(--superficie);
-  border-color: #e3b4b0;
-  color: var(--vermelho);
+  border-color: var(--vermelho-borda);
 }
 
 .perigo:hover:not(:disabled) {

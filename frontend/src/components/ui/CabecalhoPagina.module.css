@@ -5,7 +5,7 @@
 
 .voltar {
   justify-self: start;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-size: 0.9375rem;
 }
 
@@ -25,7 +25,7 @@
 
 .descricao {
   max-width: 40rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .acoes {

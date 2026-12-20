@@ -10,12 +10,13 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.375rem;
+  height: 2.375rem;
   border-radius: 50%;
-  background: #dfe5f3;
+  background: var(--lilas);
+  color: var(--roxo-escuro);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -29,8 +30,8 @@
 }
 
 .detalhe {
-  color: var(--tinta-suave);
-  font-size: 0.875rem;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
   font-weight: 400;
   overflow-wrap: anywhere;
 }

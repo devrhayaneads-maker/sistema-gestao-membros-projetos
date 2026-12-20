@@ -15,9 +15,9 @@
   gap: var(--espaco-3);
   max-width: 32rem;
   padding: var(--espaco-3) var(--espaco-3) var(--espaco-3) var(--espaco-4);
-  background: var(--tinta);
+  background: var(--roxo-escuro);
   border-radius: var(--raio);
-  box-shadow: 0 8px 24px rgb(27 36 64 / 0.25);
+  box-shadow: 0 8px 24px rgb(60 9 108 / 0.3);
   color: #fff;
   font-weight: 500;
   pointer-events: auto;
@@ -43,7 +43,7 @@
   background: none;
   border: 0;
   border-radius: var(--raio);
-  color: #c9d0e4;
+  color: #eadcf9;
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
@@ -51,11 +51,11 @@
 
 .fechar:hover {
   color: #fff;
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.12);
 }
 
 .fechar:focus-visible {
-  outline-color: var(--carga);
+  outline-color: var(--roxo-claro);
 }
 
 @keyframes surgir {

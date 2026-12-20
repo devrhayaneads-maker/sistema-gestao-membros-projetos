@@ -1,11 +1,15 @@
-import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import Navegacao from '@/components/layout/Navegacao';
 import { ProvedorNotificacoes } from '@/components/ui/Notificacoes';
 import './globals.css';
 import estilos from './layout.module.css';
 
-const fonteTitulo = Bricolage_Grotesque({ subsets: ['latin'], variable: '--fonte-bricolage' });
-const fonteTexto = Instrument_Sans({ subsets: ['latin'], variable: '--fonte-instrument' });
+// Poppins é a tipografia oficial da Proton para títulos e textos.
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--fonte-poppins',
+});
 
 export const metadata = {
   title: {
@@ -15,10 +19,9 @@ export const metadata = {
   description: 'Aplicação interna da Proton para organizar membros, projetos e responsáveis.',
 };
 
-// Layout compartilhado por todas as páginas: menu de navegação + área de conteúdo.
 export default function LayoutRaiz({ children }) {
   return (
-    <html lang="pt-BR" className={`${fonteTitulo.variable} ${fonteTexto.variable}`}>
+    <html lang="pt-BR" className={poppins.variable}>
       <body>
         <ProvedorNotificacoes>
           <div className={estilos.aplicacao}>

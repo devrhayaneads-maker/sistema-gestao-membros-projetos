@@ -1,28 +1,33 @@
-/* Estilos globais: variáveis do tema e padrões dos elementos HTML. */
+/* Estilos globais: variáveis do tema e padrões dos elementos HTML.
+   Cores e tipografia seguem o Manual de Identidade Visual da Proton. */
 
 :root {
-  /* Cores */
-  --tinta: #1b2440; /* textos e menu */
-  --tinta-suave: #5a6481; /* textos secundários */
-  --papel: #f3f5fa; /* fundo da página */
+  /* Paleta oficial */
+  --roxo: #6a0dad; /* Roxo Primário: cor principal da marca, botões e destaques */
+  --roxo-escuro: #3c096c; /* Roxo Escuro: fundo do menu e títulos */
+  --roxo-claro: #c77dff; /* Roxo Claro: destaques sobre fundo escuro */
+  --rosa: #b464d3; /* Rosa Accent: pontos estratégicos */
+
+  /* Tons de apoio, derivados da paleta */
+  --fundo: #f7f2fc; /* fundo da página */
   --superficie: #ffffff; /* fundo de tabelas, formulários e painéis */
-  --superficie-suave: #f8f9fc;
-  --linha: #dce1ec; /* bordas e divisórias */
-  --carga: #ffc629; /* amarelo da marca: logo e ação principal */
-  --carga-forte: #f2b600;
+  --superficie-suave: #faf6fe;
+  --lilas: #eee2fb; /* fundos suaves: iniciais dos membros e etiquetas */
+  --linha: #e2d6f0; /* divisórias */
+  --borda: #bca9d6; /* contorno de campos e painéis vazios */
+  --texto: #1f1a26;
+  --texto-suave: #5d5270;
 
   /* Cores de situação (texto e fundo) */
-  --azul: #1d5fd1;
-  --azul-fundo: #e4edfc;
   --verde: #17794b;
   --verde-fundo: #e1f3e8;
   --vermelho: #b3261e;
   --vermelho-fundo: #fbe9e7;
-  --cinza-fundo: #e9ecf3;
+  --vermelho-borda: #e3b4b0;
+  --cinza-fundo: #ece7f2;
 
-  /* Tipografia (as fontes são carregadas em layout.js) */
-  --fonte-texto: var(--fonte-instrument), system-ui, sans-serif;
-  --fonte-titulo: var(--fonte-bricolage), var(--fonte-texto);
+  /* Tipografia oficial: Poppins (carregada em layout.js) */
+  --fonte: var(--fonte-poppins), system-ui, sans-serif;
 
   /* Espaçamentos */
   --espaco-1: 0.25rem;
@@ -34,9 +39,10 @@
   --espaco-7: 3rem;
 
   /* Formas */
-  --raio: 8px;
-  --raio-grande: 12px;
-  --largura-menu: 15rem;
+  --raio: 10px;
+  --raio-grande: 16px;
+  --raio-total: 999px; /* botões e etiquetas em formato de pílula */
+  --largura-menu: 15.5rem;
 }
 
 *,
@@ -47,11 +53,11 @@
 
 body {
   margin: 0;
-  font-family: var(--fonte-texto);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--tinta);
-  background: var(--papel);
+  font-family: var(--fonte);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
 }
 
 h1,
@@ -68,22 +74,23 @@ ul {
   list-style: none;
 }
 
+/* Hierarquia do manual: títulos em Bold, subtítulos em SemiBold, texto em Regular. */
 h1,
 h2 {
-  font-family: var(--fonte-titulo);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  color: var(--roxo-escuro);
+  line-height: 1.2;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.375rem);
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: 1.25rem;
-  font-weight: 650;
+  font-size: 1.1875rem;
+  font-weight: 600;
 }
 
 a {
@@ -93,7 +100,7 @@ a {
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--roxo);
 }
 
 button,
@@ -106,8 +113,13 @@ textarea {
 
 /* Indicador de foco para quem navega pelo teclado. */
 :focus-visible {
-  outline: 2px solid var(--azul);
+  outline: 2px solid var(--roxo);
   outline-offset: 2px;
+}
+
+::selection {
+  background: var(--roxo-claro);
+  color: var(--roxo-escuro);
 }
 
 /* Empilha os blocos de uma página com o mesmo espaço entre eles. */

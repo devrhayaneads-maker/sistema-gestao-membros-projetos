@@ -1,10 +1,10 @@
 .etiqueta {
   display: inline-block;
-  padding: 0.125rem 0.625rem;
-  border-radius: 999px;
+  padding: 0.125rem 0.75rem;
+  border-radius: var(--raio-total);
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.6;
   white-space: nowrap;
 }
 
@@ -14,8 +14,8 @@
 }
 
 .informativo {
-  color: var(--azul);
-  background: var(--azul-fundo);
+  color: var(--roxo);
+  background: var(--lilas);
 }
 
 .negativo {
@@ -24,6 +24,6 @@
 }
 
 .neutro {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   background: var(--cinza-fundo);
 }

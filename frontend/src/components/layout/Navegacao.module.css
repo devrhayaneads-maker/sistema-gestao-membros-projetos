@@ -3,26 +3,32 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espaco-2) var(--espaco-5);
+  gap: var(--espaco-2) var(--espaco-4);
   padding: var(--espaco-3) var(--espaco-4);
-  background: var(--tinta);
+  background: linear-gradient(100deg, var(--roxo-escuro), var(--roxo));
   color: #fff;
 }
 
-/* Sobre o fundo escuro, o foco usa o amarelo da marca. */
 .barra :focus-visible {
-  outline-color: var(--carga);
+  outline-color: var(--roxo-claro);
 }
 
-.marca {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espaco-3);
-  font-family: var(--fonte-titulo);
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+.cartaoDoLogo {
+  display: block;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: #fff;
+  border-radius: var(--raio);
+  line-height: 0;
+}
+
+.logo {
+  width: 7.5rem;
+  height: auto;
+}
+
+.descricao,
+.circuito {
+  display: none;
 }
 
 .lista {
@@ -34,21 +40,22 @@
   display: block;
   padding: var(--espaco-2) var(--espaco-3);
   border-radius: var(--raio);
-  color: #c9d0e4;
+  color: #eadcf9;
   font-weight: 500;
   text-decoration: none;
 }
 
 .link:hover {
   color: #fff;
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.1);
 }
 
-/* Página atual: marcada pelo atributo aria-current, que também informa leitores de tela. */
+/* aria-current marca a página atual e também é lido por leitores de tela. */
 .link[aria-current='page'] {
   color: #fff;
-  background: rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 -3px 0 var(--carga);
+  font-weight: 600;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 -3px 0 var(--roxo-claro);
 }
 
 @media (min-width: 56rem) {
@@ -61,18 +68,50 @@
     justify-content: flex-start;
     gap: var(--espaco-6);
     height: 100dvh;
-    padding: var(--espaco-5) var(--espaco-4);
+    padding: var(--espaco-4);
+    background: linear-gradient(180deg, var(--roxo-escuro), var(--roxo));
   }
 
-  .marca {
-    padding: 0 var(--espaco-3);
+  .cartaoDoLogo {
+    padding: var(--espaco-4);
+    border-radius: var(--raio-grande);
+  }
+
+  .logo {
+    width: 100%;
+  }
+
+  .descricao {
+    display: block;
+    margin-top: var(--espaco-3);
+    padding: 0 var(--espaco-1);
+    color: #eadcf9;
+    font-size: 0.8125rem;
   }
 
   .lista {
     flex-direction: column;
   }
 
+  .link {
+    padding: var(--espaco-3) var(--espaco-4);
+  }
+
   .link[aria-current='page'] {
-    box-shadow: inset 3px 0 0 var(--carga);
+    box-shadow: inset 3px 0 0 var(--roxo-claro);
+  }
+
+  .circuito {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    stroke: var(--roxo-claro);
+    stroke-width: 1.5;
+    opacity: 0.5;
+  }
+
+  .circuito circle {
+    fill: var(--rosa);
+    stroke: none;
   }
 }
