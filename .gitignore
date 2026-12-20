@@ -6,6 +6,9 @@ node_modules/
 .env.*
 !.env.example
 
+# Vínculo local com o projeto na Vercel
+.vercel/
+
 # Build do Next.js
 .next/
 out/

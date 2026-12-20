@@ -4,7 +4,7 @@ import { env } from './env.js';
 export const pool = mysql.createPool({
   ...env.banco,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: env.limiteDeConexoes,
   // Permite escrever os parâmetros das consultas como :nome em vez de ?.
   namedPlaceholders: true,
   // Datas chegam como texto ('AAAA-MM-DD'), sem conversão de fuso horário.

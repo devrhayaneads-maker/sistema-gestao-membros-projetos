@@ -1,4 +1,4 @@
-import { app } from './app.js';
+import app from './app.js';
 import { testarConexao } from './config/database.js';
 import { env } from './config/env.js';
 

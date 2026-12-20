@@ -268,6 +268,7 @@ Acesse **http://localhost:3000**.
 | `DB_PASSWORD` | Senha do MySQL (`proton` se estiver usando o Docker)           | vazio                   |
 | `DB_NAME`     | Nome do banco de dados                                         | `proton_gestao`         |
 | `DB_SSL`      | `true` quando o provedor do banco exige conexão segura         | `false`                 |
+| `DB_CONNECTION_LIMIT` | Máximo de conexões abertas com o banco                  | `10`                    |
 
 ### Frontend (`frontend/.env.local`)
 
