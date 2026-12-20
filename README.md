@@ -4,6 +4,8 @@ Aplicação interna da Proton para organizar os membros da equipe e os projetos 
 
 Projeto Integrador Final da trilha de capacitação.
 
+**Acesse a aplicação publicada:** https://proton-gestao.vercel.app
+
 ## Sumário
 
 - [Objetivo](#objetivo)
@@ -92,6 +94,7 @@ As cores são definidas uma única vez, como variáveis CSS, em [`frontend/src/a
 | Backend  | Node.js, Express 5, mysql2, zod (validação), cors, dotenv          |
 | Banco    | MySQL 8                                                            |
 | Outros   | Git e GitHub, ESLint, Docker Compose (opcional, para o MySQL)      |
+| Deploy   | Vercel (frontend e API) e filess.io (MySQL)                        |
 
 ## Estrutura do projeto
 
@@ -268,7 +271,7 @@ Acesse **http://localhost:3000**.
 | `DB_PASSWORD` | Senha do MySQL (`proton` se estiver usando o Docker)           | vazio                   |
 | `DB_NAME`     | Nome do banco de dados                                         | `proton_gestao`         |
 | `DB_SSL`      | `true` quando o provedor do banco exige conexão segura         | `false`                 |
-| `DB_CONNECTION_LIMIT` | Máximo de conexões abertas com o banco                  | `10`                    |
+| `DB_POOL`     | `false` faz cada consulta abrir e fechar a própria conexão     | `true`                  |
 
 ### Frontend (`frontend/.env.local`)
 
@@ -347,6 +350,7 @@ No frontend, as mensagens de `campos` aparecem ao lado dos campos do formulário
 - **Validação com zod em um middleware.** Os esquemas descrevem os dados aceitos e o middleware `validar` os aplica antes do controller, que só recebe dados já conferidos e convertidos.
 - **Tratamento de erros centralizado.** As camadas lançam `ErroApp` e um único middleware transforma qualquer erro (inclusive os do MySQL) em uma resposta JSON padronizada.
 - **Consultas com parâmetros.** Todo valor vindo do usuário vai para o SQL como parâmetro (`:nome`), nunca concatenado, o que evita injeção de SQL.
+- **Conexão com o banco adaptada ao ambiente.** Localmente a API usa um pool de conexões; na hospedagem, cada consulta abre e fecha a própria conexão, por causa do limite do banco gratuito (detalhes na seção [Deploy](#deploy)).
 - **Datas como texto `AAAA-MM-DD`.** As datas dos projetos não têm horário; trafegar como texto evita erros de fuso horário e permite comparar datas diretamente.
 - **Hooks próprios no frontend.** `useConsulta` cuida de carregamento, erro e dados de qualquer busca; `useLista` acrescenta os filtros das listagens; `useFormulario` cuida de valores, erros e envio. Assim as páginas não repetem essa lógica.
 - **Componentes reutilizáveis.** Botão, campo, tabela, etiqueta de status, avisos e diálogo de confirmação são usados tanto nas telas de membros quanto nas de projetos. Os formulários de cadastro e edição são o mesmo componente.
@@ -355,12 +359,26 @@ No frontend, as mensagens de `campos` aparecem ao lado dos campos do formulário
 
 ## Deploy
 
-Para publicar a aplicação são necessários três serviços: um para o frontend, um para a API e um banco MySQL.
+A aplicação está publicada e pode ser acessada em:
 
-| Parte    | Diretório  | Comandos                              | Variáveis de ambiente                                   |
-| -------- | ---------- | ------------------------------------- | ------------------------------------------------------- |
-| Frontend | `frontend` | `npm run build` e `npm start`         | `NEXT_PUBLIC_API_URL` (endereço público da API)         |
-| API      | `backend`  | `npm start`                           | `CORS_ORIGIN` (endereço público do frontend), `DB_*`    |
-| Banco    | —          | `npm run db:setup` (uma única vez)    | —                                                       |
+- **Aplicação:** https://proton-gestao.vercel.app
+- **API:** https://proton-gestao-api.vercel.app/api
 
-Para criar as tabelas no banco hospedado, preencha o `backend/.env` com os dados de acesso do provedor (e `DB_SSL=true`, se exigido) e execute `npm run db:seed` a partir da sua máquina.
+| Parte    | Onde está hospedada                       | Configuração                                                             |
+| -------- | ----------------------------------------- | ------------------------------------------------------------------------ |
+| Frontend | [Vercel](https://vercel.com)              | Pasta `frontend`; `NEXT_PUBLIC_API_URL` com o endereço da API            |
+| API      | [Vercel](https://vercel.com), com Express | Pasta `backend`; `CORS_ORIGIN` com o endereço do frontend, `DB_*` e `DB_POOL=false` |
+| Banco    | MySQL 8 no [filess.io](https://filess.io) | Tabelas e dados iniciais criados com `npm run db:seed`                   |
+
+As variáveis de ambiente ficam cadastradas no painel de cada serviço, nunca no repositório.
+
+### Por que `DB_POOL=false` em produção
+
+A Vercel executa a API em instâncias criadas sob demanda, e o plano gratuito do banco aceita apenas 5 conexões simultâneas. Com um pool, cada instância manteria uma conexão aberta mesmo sem uso, e o limite seria atingido rapidamente. Com o pool desativado, cada consulta abre a própria conexão e a fecha ao terminar; se o banco estiver momentaneamente no limite, a API aguarda e tenta de novo. No ambiente local o pool continua ativo.
+
+### Publicar em outro ambiente
+
+1. Crie um banco MySQL e preencha o `backend/.env` com os dados de acesso do provedor.
+2. Execute `npm run db:seed` na pasta `backend` para criar as tabelas e os dados iniciais.
+3. Publique a pasta `backend` como aplicação Node.js (comando `npm start`), com as variáveis `DB_*`, `DB_POOL` e `CORS_ORIGIN`.
+4. Publique a pasta `frontend` (`npm run build` e `npm start`), com `NEXT_PUBLIC_API_URL` apontando para a API publicada.
